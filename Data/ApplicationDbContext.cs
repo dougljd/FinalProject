@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using FinalProject.Models;
 
 namespace FinalProject.Data
 {
@@ -9,5 +10,7 @@ namespace FinalProject.Data
             : base(options)
         {
         }
+
+        public DbSet<Members> Members { get; set; }
     }
 }

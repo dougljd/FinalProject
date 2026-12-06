@@ -12,7 +12,5 @@ namespace FinalProject.Data
         }
 
         public DbSet<Members> Members { get; set; }
-
-        public DbSet <Food> Foods { get; set; }
     }
 }

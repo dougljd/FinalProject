@@ -22,6 +22,37 @@ namespace FinalProject.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("FinalProject.Models.Food", b =>
+                {
+                    b.Property<int>("FoodId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("FoodId"));
+
+                    b.Property<int>("Calories")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Cuisine")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsVegetarian")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("FoodId");
+
+                    b.ToTable("Foods");
+                });
+
             modelBuilder.Entity("FinalProject.Models.Members", b =>
                 {
                     b.Property<int>("MemberId")
@@ -76,32 +107,6 @@ namespace FinalProject.Migrations
                     b.HasKey("MovieId");
 
                     b.ToTable("Movies");
-
-                    b.HasData(
-                        new
-                        {
-                            MovieId = 1,
-                            Director = "Christopher Nolan",
-                            Genre = "Science Fiction",
-                            ReleaseDate = new DateTime(2010, 7, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Title = "Inception"
-                        },
-                        new
-                        {
-                            MovieId = 2,
-                            Director = "Christopher Nolan",
-                            Genre = "Action",
-                            ReleaseDate = new DateTime(2008, 7, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Title = "The Dark Knight"
-                        },
-                        new
-                        {
-                            MovieId = 3,
-                            Director = "Christopher Nolan",
-                            Genre = "Science Fiction",
-                            ReleaseDate = new DateTime(2014, 11, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Title = "Interstellar"
-                        });
                 });
 #pragma warning restore 612, 618
         }
